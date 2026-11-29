@@ -59,4 +59,5 @@ RUN chmod +x /usr/local/bin/demo-entrypoint /usr/local/bin/demo-console
 WORKDIR /srv/pim
 ENV PORT=8080
 EXPOSE 8080
+# nosemgrep: missing-user -- demo image: Apache starts as root to bind the port and runs PHP as www-data
 CMD ["demo-entrypoint"]
