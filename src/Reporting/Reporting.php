@@ -24,7 +24,7 @@ use Supertext\Sdk\V1\Protocol;
 
 /**
  * Version reports to the Supertext Commando Center, the automatic API key check and the
- * callback ping (Commando-Center-Supertext-Translation → docs/DEVELOPER.md → Report protocol).
+ * callback ping (PluginHealth-Supertext-Translation → docs/DEVELOPER.md → Report protocol).
  * The protocol is Supertext Plugin Health's InstallationReporter (lib/supertext-plugin-health), with
  * the Supertext SDK's checkApiKey() as its key check; this class gives it what Akeneo knows (site
  * URL, Akeneo and bundle versions) and keeps its state in pim_configuration
