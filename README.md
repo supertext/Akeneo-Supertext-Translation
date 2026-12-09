@@ -1,5 +1,7 @@
 # Supertext Translation for Akeneo PIM
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17891/badge)](https://www.bestpractices.dev/projects/17891)
+
 Translate Akeneo PIM products and product models into your other locales with **Supertext AI**, right on the product page.
 
 ![Demo: an English product in Akeneo PIM is translated with Supertext into German and French, then checked in German](docs/images/demo.gif)
@@ -122,6 +124,8 @@ Supertext offers AI and professional translation plugins for these systems:
 ## Support
 
 Questions, problems or ideas? Use the [Supertext support form](https://integrations.supertext.com/en/support?platform=akeneo-pim): describe what happened and you get an answer by email, in your language. Requests are tracked as issues in this repository, without your name and email address. Developers are welcome to open issues and pull requests here directly. Security issues: see [SECURITY.md](SECURITY.md).
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
