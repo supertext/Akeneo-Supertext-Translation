@@ -37,6 +37,8 @@ final class Reporting
 {
     /** The GitHub repository name: the center reads the latest release from github.com/Supertext/<name>. */
     public const PLUGIN_NAME = 'Akeneo-Supertext-Translation';
+    /** The plugin's slug for Supertext Plugin Health: its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md). */
+    public const PLUGIN_SLUG = 'akeneo-supertext-translation';
     public const SYSTEM_NAME = 'Akeneo PIM';
     /** Path of the public ping route below the site URL (answered by ReportingSubscriber). */
     public const PING_PATH = '/supertext/ping';
@@ -84,7 +86,7 @@ final class Reporting
     /** The ping route's answer (status, headers and body exactly as Plugin Health builds them). */
     public function ping(?string $challenge): PingResponse
     {
-        return InstallationReporter::pingResponse($challenge, self::PLUGIN_NAME, $this->enabled());
+        return InstallationReporter::pingResponse($challenge, self::PLUGIN_SLUG, $this->enabled());
     }
 
     public static function pingUrl(string $siteUrl): string
@@ -131,7 +133,7 @@ final class Reporting
         return new InstallationReporter(
             enabled: $siteUrl !== null && $this->enabled(),
             siteUrl: (string) $siteUrl,
-            pluginName: self::PLUGIN_NAME,
+            pluginName: self::PLUGIN_SLUG,
             pluginVersion: $version,
             systemName: self::SYSTEM_NAME,
             keyChecker: new CallableKeyChecker(

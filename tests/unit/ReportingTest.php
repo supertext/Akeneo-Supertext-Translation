@@ -104,7 +104,7 @@ final class ReportingTest extends TestCase
         self::assertTrue($first->sent);
 
         $report = $this->reports()[0];
-        self::assertSame('Akeneo-Supertext-Translation', $report['plugin']['name']);
+        self::assertSame('akeneo-supertext-translation', $report['plugin']['name']);
         self::assertSame('1.0.0', $report['plugin']['version']);
         self::assertSame(['name' => 'Akeneo PIM', 'version' => '2026.4.0'], $report['system']);
         self::assertSame('PHP', $report['runtime']['name']);
@@ -333,7 +333,7 @@ final class ReportingTest extends TestCase
         $ok = $reporting->ping('abcdefghijklmnop_1234');
         self::assertSame(200, $ok->status);
         self::assertSame(['Content-Type' => 'application/json', 'Cache-Control' => 'no-store'], $ok->headers);
-        self::assertSame('{"ok":true,"plugin":"Akeneo-Supertext-Translation","challenge":"abcdefghijklmnop_1234"}', $ok->body);
+        self::assertSame('{"ok":true,"plugin":"akeneo-supertext-translation","challenge":"abcdefghijklmnop_1234"}', $ok->body);
 
         self::assertSame(400, $reporting->ping('<script>')->status);
         self::assertSame(400, $reporting->ping(null)->status);

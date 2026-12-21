@@ -38,7 +38,7 @@ test "$(sql "select count(*) from pim_catalog_product where identifier='praline-
 
 # The public ping route: no login, answered before Akeneo's firewall.
 ping=$(curl -s -w ' %{http_code}' "http://127.0.0.1:$PORT/supertext/ping?challenge=ci-challenge-0123456789")
-test "$ping" = '{"ok":true,"plugin":"Akeneo-Supertext-Translation","challenge":"ci-challenge-0123456789"} 200'
+test "$ping" = '{"ok":true,"plugin":"akeneo-supertext-translation","challenge":"ci-challenge-0123456789"} 200'
 test "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/supertext/ping?challenge=bad")" = 400
 
 console supertext:translate praline-box-16 --from=en_US | tee /tmp/translate.log
@@ -60,7 +60,7 @@ grep -qF 'Version report sent to Supertext' <<< "$check"
 reports=$(curl -s http://127.0.0.1:8765/reports)
 grep -qF '"event":"installed"' <<< "$reports"
 grep -qF '"event":"check"' <<< "$reports"
-grep -qF '"name":"Akeneo-Supertext-Translation"' <<< "$reports"
+grep -qF '"name":"akeneo-supertext-translation"' <<< "$reports"
 grep -qF '"callback":{"url":"http://localhost:8080/supertext/ping"}' <<< "$reports"
 if grep -qF 'anything' <<< "$reports"; then echo "The API key appeared in a report"; exit 1; fi
 echo "Demo check passed"

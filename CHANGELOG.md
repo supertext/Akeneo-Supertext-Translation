@@ -4,6 +4,10 @@ All notable changes to Supertext Translation for Akeneo PIM.
 
 ## Unreleased
 
+### Changed
+
+- Version reports and the ping answer name the plugin by its slug, `akeneo-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Akeneo-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
+
 ### Security
 
 - The settings, translate and translation-file actions only accept requests sent by the Akeneo interface (header `X-Requested-With`, as Akeneo's own internal API), so other websites can't trigger them in a signed-in user's browser. New message in all four interface languages.
