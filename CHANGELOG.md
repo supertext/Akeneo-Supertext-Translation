@@ -6,6 +6,8 @@ All notable changes to Supertext Translation for Akeneo PIM.
 
 ### Changed
 
+- Supertext SDK 0.7.0 → 0.8.3. *Import translation* (HTML) now accepts a link or image address that is exactly the same as in the current source instead of refusing the segment as invalid markup. The copy also carries the SDK's API v2 classes, which the bundle doesn't use.
+- CI uses Elasticsearch 8.19.27 (was 8.19.26), Semgrep 1.190.0 (was 1.189.0); the docs screenshots and the end-to-end test use Playwright 1.66.1.
 - Version reports and the ping answer name the plugin by its slug, `akeneo-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Akeneo-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 
 ### Security

@@ -167,7 +167,7 @@ The bundle uses the [Supertext SDK for PHP](https://github.com/Supertext/Superte
 - CI checks that the copy matches the recorded commit (it runs `scripts/vendor-sdk.sh` with the commit in `COMMIT` and fails if `lib/supertext-sdk/` changes).
 - Once the SDK is on Packagist: require `supertext/supertext-sdk`, delete `lib/` and the script, and remove the `Supertext\Sdk\` line from `autoload.psr-4`. No code changes are needed (same namespace).
 - The SDK provides the client and the API key check; since SDK 0.3.0 the Commando Center reporter is in [Supertext Plugin Health](#supertext-plugin-health).
-- The bundle uses the SDK's API v1 namespace `Supertext\Sdk\V1` (`Client`, `Segment`, `Languages`, `ApiKeyCheck`, `Protocol`, `SupertextException`); a later API version would come as `V2` next to it. Since SDK 0.2.0 there is no `LanguageCodes` (default regions) any more: see *Language codes*.
+- The bundle uses the SDK's API v1 namespace `Supertext\Sdk\V1` (`Client`, `Segment`, `Languages`, `ApiKeyCheck`, `Protocol`, `SupertextException`); the copy also carries the platform API (`Supertext\Sdk\V2`, since SDK 0.8.0), which the bundle doesn't use. Since SDK 0.2.0 there is no `LanguageCodes` (default regions) any more: see *Language codes*.
 
 ## Supertext Plugin Health
 
@@ -213,7 +213,7 @@ It runs in the Railway project `supertext-cms-demos-php`, region EU West (Amster
 | `SUPERTEXT_REPORT_URL` | Tests only: a fake Commando Center, e.g. the stand-in's `http://127.0.0.1:8765/report` |
 | `PORT` | Port Apache listens on (Railway sets it) |
 
-**Elasticsearch service:** image `docker.elastic.co/elasticsearch/elasticsearch:8.19.26` with `discovery.type=single-node`, `xpack.security.enabled=false`, `indices.id_field_data.enabled=true` and `ES_JAVA_OPTS=-Xms512m -Xmx512m`. Without a volume the index is lost on restart; the entrypoint then recreates it and re-indexes the products.
+**Elasticsearch service:** image `docker.elastic.co/elasticsearch/elasticsearch:8.19.27` with `discovery.type=single-node`, `xpack.security.enabled=false`, `indices.id_field_data.enabled=true` and `ES_JAVA_OPTS=-Xms512m -Xmx512m`. Without a volume the index is lost on restart; the entrypoint then recreates it and re-indexes the products.
 
 **Demo accounts:** on every start the setup creates the `DEMO_ADMIN` and `DEMO_EDITOR` accounts if no account with that e-mail address exists. Existing accounts are never changed (change passwords in Akeneo). Log in with the e-mail address (the username is its part before the `@`). Akeneo requires passwords of 8 to 4096 characters; otherwise the account is skipped with a warning naming the variable, and the demo still starts. Passwords are never logged.
 
@@ -225,7 +225,7 @@ It runs in the Railway project `supertext-cms-demos-php`, region EU West (Amster
 docker network create akeneo
 docker run -d --name mysql --network akeneo -e MYSQL_ROOT_PASSWORD=root mysql:8.4
 docker run -d --name elasticsearch --network akeneo -e discovery.type=single-node -e xpack.security.enabled=false \
-  -e indices.id_field_data.enabled=true -e ES_JAVA_OPTS="-Xms512m -Xmx512m" docker.elastic.co/elasticsearch/elasticsearch:8.19.26
+  -e indices.id_field_data.enabled=true -e ES_JAVA_OPTS="-Xms512m -Xmx512m" docker.elastic.co/elasticsearch/elasticsearch:8.19.27
 docker build -f demo/Dockerfile -t supertext-akeneo-demo .
 docker run --rm --name demo --network akeneo -p 8080:8080 \
   -e MYSQL_URL=mysql://root:root@mysql:3306/railway -e APP_INDEX_HOSTS=elasticsearch:9200 -e APP_SECRET=dev \
@@ -269,7 +269,7 @@ BASE_URL=http://127.0.0.1:8090 DEMO_EDITOR_EMAIL=… DEMO_EDITOR_PASSWORD=… PR
 ## Code quality and security checks
 
 - **OpenSSF Best Practices badge** ([project 17891](https://www.bestpractices.dev/projects/17891), badge in the README): a self-assessment on bestpractices.dev, edited by Remy's GitHub account. It points to `CONTRIBUTING.md`, `SECURITY.md`, the tests, CI and these checks; when one of them changes, update the answers there too.
-- **Security scan** workflow (`.github/workflows/security-scan.yml`; on code changes, pull requests, weekly on Monday and by hand): [Semgrep](https://semgrep.dev) (`p/default`, `p/php`, `p/typescript`, `p/react`, `p/secrets`, `p/owasp-top-ten`, `p/github-actions`, `p/dockerfile`) fails on any finding. Accepted findings carry a `nosemgrep: <rule> -- <reason>` comment on the line before; the bundled Supertext SDK and Plugin Health copies are excluded (they are scanned in their own repos). Locally: `pipx install semgrep==1.187.0`, then the `semgrep scan` command from the workflow in the repo root.
+- **Security scan** workflow (`.github/workflows/security-scan.yml`; on code changes, pull requests, weekly on Monday and by hand): [Semgrep](https://semgrep.dev) (`p/default`, `p/php`, `p/typescript`, `p/react`, `p/secrets`, `p/owasp-top-ten`, `p/github-actions`, `p/dockerfile`) fails on any finding. Accepted findings carry a `nosemgrep: <rule> -- <reason>` comment on the line before; the bundled Supertext SDK and Plugin Health copies are excluded (they are scanned in their own repos). Locally: `pipx install semgrep==1.190.0`, then the `semgrep scan` command from the workflow in the repo root.
 - **Base images** in the Dockerfiles are pinned by digest (`image:tag@sha256:…`, OpenSSF Scorecard: *Pinned-Dependencies*), so a build always gets the image that was tested; Dependabot's `docker` entry updates the digests and patch tags weekly (major and minor lines are ignored: a new Node or PHP line, e.g. PHP 8.6, is a decision, because the CMS has to support it first). To change a base image by hand, take the new tag's digest from the registry.
 - **Scorecard** workflow (`.github/workflows/scorecard.yml`; weekly, on every push to `main` and when branch protection changes): [OpenSSF Scorecard](https://scorecard.dev) scores the repo's security practices (pinned actions, token permissions, branch protection, dependency updates, static analysis); findings appear under *Security → Code scanning*, results are published to the public Scorecard API.
 - **Checks** (`.github/workflows/checks.yml`): actionlint and zizmor lint the workflows on every push and pull request; dependency review fails a pull request that adds a package with a known vulnerability (moderate or worse). Third-party actions are pinned to commit SHAs (Dependabot keeps them current). Run the linters locally with `pip install actionlint-py zizmor`, then `actionlint` and `zizmor .github/workflows`.

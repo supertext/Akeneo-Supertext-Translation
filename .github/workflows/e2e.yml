@@ -54,7 +54,7 @@ jobs:
           --health-interval=5s --health-timeout=5s --health-retries=20
       # Elasticsearch for the live demo (9200) and for the docs demo (9201).
       elasticsearch-live:
-        image: docker.elastic.co/elasticsearch/elasticsearch:8.19.26
+        image: docker.elastic.co/elasticsearch/elasticsearch:8.19.27
         env:
           discovery.type: single-node
           xpack.security.enabled: 'false'
@@ -65,7 +65,7 @@ jobs:
           --health-cmd "curl -sf http://localhost:9200/_cluster/health"
           --health-interval 10s --health-timeout 5s --health-retries 30
       elasticsearch-docs:
-        image: docker.elastic.co/elasticsearch/elasticsearch:8.19.26
+        image: docker.elastic.co/elasticsearch/elasticsearch:8.19.27
         env:
           discovery.type: single-node
           xpack.security.enabled: 'false'
@@ -216,7 +216,7 @@ jobs:
         if: failure()
         run: |
           mkdir -p e2e-debug
-          cp -r tests/e2e/artifacts e2e-debug/ 2>/dev/null || true
+          cp -R tests/e2e/artifacts e2e-debug/ 2>/dev/null || true
           cp tests/docs/stand-in.log e2e-debug/ 2>/dev/null || true
           for c in demo-live demo-docs; do
             docker logs "$c" > "e2e-debug/$c.log" 2>&1 || true
