@@ -7,7 +7,7 @@
 # the Composer and Yarn installs (those take most of the time).
 
 # --- PHP 8.3 with Akeneo's extensions ------------------------------------------------------
-FROM mirror.gcr.io/library/php:8.3-apache@sha256:fbaa7a681182819711b6b1966fd9a080aad83071e8fcd6a440da35ae6833edea AS php
+FROM mirror.gcr.io/library/php:8.3-apache@sha256:358bdcd2649e07dd0a5f77e0e2790d55665685c313c138e9d3e9cd8183e3ebdc AS php
 ADD --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/download/2.13.4/install-php-extensions /usr/local/bin/
 RUN install-php-extensions apcu bcmath exif gd imagick intl opcache pdo_mysql zip \
  && apt-get update && apt-get install -y --no-install-recommends unzip \
